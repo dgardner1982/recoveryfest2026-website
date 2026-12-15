@@ -15,7 +15,7 @@ export function Hero() {
     <>
       <section className="relative isolate overflow-hidden bg-deep px-4 pb-32 pt-36 text-primary-foreground md:pb-40 md:pt-44">
         <SunRays className="left-1/2 top-[73%] -z-10 w-[130vmax] -translate-x-1/2 -translate-y-1/2 opacity-30 lg:left-auto lg:-right-[10%] lg:-top-[70%] lg:w-[95vmax] lg:translate-x-0 lg:translate-y-0" />
-        <div className="pointer-events-none absolute left-1/2 top-[73%] z-0 aspect-square w-[130vmax] -translate-x-1/2 -translate-y-1/2 opacity-30 lg:left-auto lg:-right-[16%] lg:-top-[49%] lg:w-[75vmax] lg:translate-x-0 lg:translate-y-0">
+        <div className="pointer-events-none absolute left-1/2 top-[73%] z-20 aspect-square w-[130vmax] -translate-x-1/2 -translate-y-1/2 lg:left-auto lg:-right-[10%] lg:-top-[70%] lg:w-[95vmax] lg:translate-x-0 lg:translate-y-0">
           <Image
             src="/images/logo-light.png"
             alt="Recovery Fest logo"
@@ -62,24 +62,9 @@ export function Hero() {
               </a>
             </div>
 
-            <div className="animate-rise delay-300 mt-8 flex max-w-sm items-center gap-4 rounded-2xl border border-primary-foreground/20 bg-primary-foreground/5 p-3">
-              <div className="relative h-20 w-24 shrink-0 overflow-hidden rounded-xl ring-2 ring-secondary/60">
-                <Image
-                  src="/images/slide7.jpg"
-                  alt="Festival guests connecting at community booths"
-                  fill
-                  sizes="96px"
-                  className="object-cover"
-                />
-              </div>
-              <div>
-                <p className="font-heading text-base font-bold">A place for everyone</p>
-                <p className="mt-1 text-sm leading-relaxed text-primary-foreground/75">Free to attend. All ages welcome.</p>
-              </div>
-            </div>
           </div>
 
-          <div className="animate-rise delay-200 relative mx-auto h-[26rem] w-full max-w-md sm:h-[32rem] lg:col-span-5 lg:max-w-none">
+          <div className="animate-rise delay-200 relative mx-auto h-[26rem] w-full max-w-md sm:h-[32rem] lg:col-span-5 lg:translate-x-64 lg:max-w-none">
             <div
               className="animate-float-slow absolute right-0 top-0 aspect-[4/5] w-[74%] overflow-hidden rounded-[2rem] shadow-2xl ring-1 ring-white/20"
               style={{ '--r': '3deg', rotate: '3deg' } as React.CSSProperties}
