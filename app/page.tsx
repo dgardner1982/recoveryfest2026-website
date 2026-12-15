@@ -1,7 +1,6 @@
 import { Hero } from '@/components/home/hero'
 import { Marquee } from '@/components/home/marquee'
 import { Invite } from '@/components/home/invite'
-import { RoadClosure } from '@/components/home/road-closure'
 import { Videos } from '@/components/home/videos'
 import { Mission } from '@/components/home/mission'
 import { Moments } from '@/components/home/moments'
@@ -16,7 +15,6 @@ export default function HomePage() {
       <Hero />
       <Marquee />
       <Invite />
-      <RoadClosure />
       <Videos />
       <Mission />
       <Moments />
