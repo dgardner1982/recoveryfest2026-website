@@ -63,7 +63,7 @@ export function Hero() {
             </div>
           </div>
 
-          <div className="animate-rise delay-200 relative mx-auto h-[26rem] w-full max-w-md sm:h-[32rem] lg:col-span-5 lg:-translate-x-16 lg:max-w-none">
+          <div className="animate-rise delay-200 relative mx-auto h-[26rem] w-full max-w-md sm:h-[32rem] lg:col-span-5 lg:translate-x-64 lg:max-w-none">
             <div
               className="animate-float-slow absolute right-0 top-0 aspect-[4/5] w-[74%] overflow-hidden rounded-[2rem] shadow-2xl ring-1 ring-white/20"
               style={{ '--r': '3deg', rotate: '3deg' } as React.CSSProperties}
