@@ -1,9 +1,20 @@
 import { SunRays } from '@/components/sun-rays'
 import { YouTubeEmbed } from '@/components/youtube-embed'
 
-const videos = [
-  { id: '9hybir7nolQ', title: 'Recovery Fest Experience', offset: '' },
-  { id: 'ZSF2bYwcl_o', title: 'Recovery Fest Highlights', offset: 'md:mt-16' },
+type Video =
+  | { type: 'youtube'; id: string; title: string; offset: string }
+  | { type: 'file'; id: string; title: string; src: string; offset: string }
+
+const videos: Video[] = [
+  { type: 'youtube', id: '9hybir7nolQ', title: 'Recovery Fest Experience', offset: '' },
+  { type: 'youtube', id: 'ZSF2bYwcl_o', title: 'Recovery Fest Highlights', offset: 'md:mt-16' },
+  {
+    type: 'file',
+    id: 'recovery-fest-2026-reel',
+    title: 'Recovery Fest 2026 Reel',
+    src: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/RF%20Reel-wPjzjagjZ38boFsYyzXni3RSv3XbVL.mp4',
+    offset: '',
+  },
 ]
 
 export function Videos() {
@@ -26,11 +37,26 @@ export function Videos() {
         <div className="mt-14 grid gap-8 md:grid-cols-2">
           {videos.map((video) => (
             <figure key={video.id} className={`reveal ${video.offset}`}>
-              <YouTubeEmbed
-                videoId={video.id}
-                title={video.title}
-                className="rounded-[2rem] shadow-2xl ring-1 ring-white/20"
-              />
+              {video.type === 'youtube' ? (
+                <YouTubeEmbed
+                  videoId={video.id}
+                  title={video.title}
+                  className="rounded-[2rem] shadow-2xl ring-1 ring-white/20"
+                />
+              ) : (
+                <div className="mx-auto aspect-[9/16] w-full max-w-sm overflow-hidden rounded-[2rem] bg-foreground/10 shadow-2xl ring-1 ring-white/20">
+                  <video
+                    controls
+                    playsInline
+                    preload="metadata"
+                    aria-label={video.title}
+                    className="h-full w-full"
+                  >
+                    <source src={video.src} type="video/mp4" />
+                    Your browser does not support video playback.
+                  </video>
+                </div>
+              )}
               <figcaption className="mt-4 font-heading text-2xl font-bold">{video.title}</figcaption>
             </figure>
           ))}
