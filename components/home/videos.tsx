@@ -60,7 +60,7 @@ export function Videos() {
                   </video>
                 </div>
               )}
-              <figcaption className="mt-4 font-heading text-2xl font-bold">{video.title}</figcaption>
+              <figcaption className="mt-4 text-center font-heading text-2xl font-bold">{video.title}</figcaption>
             </figure>
           ))}
         </div>
