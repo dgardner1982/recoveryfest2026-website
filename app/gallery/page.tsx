@@ -3,10 +3,9 @@
 import { useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
-import { Card } from '@/components/ui/card'
-import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog'
-import { Expand } from 'lucide-react'
+import { ArrowRight, Expand } from 'lucide-react'
+import { PageHero } from '@/components/page-hero'
 
 const galleryImages = [
   { src: '/gallery/image1.jpg', alt: 'Resource table with volunteers connecting with attendees', id: 1 },
@@ -30,86 +29,68 @@ const galleryImages = [
 ]
 
 export default function GalleryPage() {
-  const [activeImage, setActiveImage] = useState<typeof galleryImages[number] | null>(null)
+  const [activeImage, setActiveImage] = useState<(typeof galleryImages)[number] | null>(null)
 
   return (
     <div className="w-full">
-      {/* Hero Section */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-primary via-primary/90 to-accent px-4 py-20">
-        <div className="container mx-auto max-w-6xl text-center text-primary-foreground">
-          <span className="mb-4 inline-flex items-center gap-2 rounded-full bg-background/15 px-4 py-1.5 text-xs font-bold uppercase tracking-widest backdrop-blur-sm">
-            18 Years of Memories
-          </span>
-          <h1 className="mb-6 font-heading text-5xl font-bold text-balance drop-shadow-lg md:text-6xl">
-            Recovery Fest Photo Gallery
-          </h1>
-          <p className="text-xl text-balance text-primary-foreground/90 md:text-2xl">
-            Celebrating moments of hope, community, and recovery
-          </p>
-        </div>
-      </section>
+      <PageHero kicker="Years of memories" title={<>Moments that <span className="text-secondary">made it matter</span></>}>
+        Faces, tables, tees, and cornhole from past Recovery Fests. Tap any photo to see it larger.
+      </PageHero>
 
-      {/* Gallery Grid */}
-      <section className="bg-background px-4 py-16">
-        <div className="container mx-auto max-w-7xl">
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
-            {galleryImages.map((image, index) => (
-              <Card
-                key={image.id}
-                onClick={() => setActiveImage(image)}
-                className="card-lift group cursor-pointer overflow-hidden rounded-2xl border-2 border-border bg-card shadow-md transition-all duration-300 hover:border-primary/40 hover:shadow-xl"
-                style={{ animationDelay: `${(index % 8) * 60}ms` }}
-              >
-                <div className="relative flex h-80 items-center justify-center bg-foreground/90">
+      <section className="bg-background px-4 py-16 md:py-24">
+        <div className="container mx-auto max-w-6xl">
+          <ul className="columns-1 gap-4 sm:columns-2 lg:columns-3">
+            {galleryImages.map((image) => (
+              <li key={image.id} className="mb-4 break-inside-avoid">
+                <button
+                  type="button"
+                  onClick={() => setActiveImage(image)}
+                  className="group relative block w-full overflow-hidden rounded-3xl bg-muted focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring"
+                  aria-label={`Enlarge photo: ${image.alt}`}
+                >
                   <Image
-                    src={image.src || '/placeholder.svg'}
+                    src={image.src}
                     alt={image.alt}
-                    fill
-                    className="object-contain p-2 transition-transform duration-500 group-hover:scale-105"
+                    width={1000}
+                    height={1000}
+                    sizes="(min-width: 1024px) 384px, (min-width: 640px) 50vw, 100vw"
+                    className="h-auto w-full transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                   />
-                  <div className="absolute inset-0 flex items-center justify-center bg-primary/0 opacity-0 transition-all duration-300 group-hover:bg-primary/40 group-hover:opacity-100">
-                    <Expand className="h-8 w-8 text-primary-foreground drop-shadow" />
-                  </div>
-                </div>
-              </Card>
+                  <span className="absolute inset-0 flex items-end justify-end bg-gradient-to-t from-deep/60 via-transparent to-transparent p-4 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
+                    <span className="flex size-10 items-center justify-center rounded-full bg-secondary text-secondary-foreground">
+                      <Expand className="size-4" aria-hidden="true" />
+                    </span>
+                  </span>
+                </button>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
 
-      {/* Lightbox */}
       <Dialog open={!!activeImage} onOpenChange={(open) => !open && setActiveImage(null)}>
         <DialogContent className="max-w-4xl border-none bg-transparent p-0 shadow-none">
           <DialogTitle className="sr-only">{activeImage?.alt}</DialogTitle>
           {activeImage && (
-            <div className="relative h-[80vh] w-full overflow-hidden rounded-2xl bg-foreground">
-              <Image
-                src={activeImage.src || '/placeholder.svg'}
-                alt={activeImage.alt}
-                fill
-                className="object-contain"
-              />
+            <div className="relative h-[80vh] w-full overflow-hidden rounded-3xl bg-deep">
+              <Image src={activeImage.src} alt={activeImage.alt} fill sizes="90vw" className="object-contain" />
             </div>
           )}
         </DialogContent>
       </Dialog>
 
-      {/* Call to Action */}
-      <section className="bg-muted/40 px-4 py-16">
-        <div className="container mx-auto max-w-4xl text-center">
-          <h2 className="mb-6 font-heading text-3xl font-bold text-gradient-brand md:text-4xl">
-            Join Us at Recovery Fest 2026
+      <section className="bg-secondary px-4 py-16 text-secondary-foreground md:py-20">
+        <div className="container mx-auto flex max-w-6xl flex-col items-start justify-between gap-8 md:flex-row md:items-center">
+          <h2 className="font-heading display-tight max-w-xl text-4xl font-extrabold text-balance md:text-5xl">
+            Be in the next set of photos.
           </h2>
-          <p className="mb-8 text-lg text-muted-foreground">
-            Be part of the celebration and help us create more memories like these
-          </p>
-          <Button
-            asChild
-            size="lg"
-            className="rounded-full bg-gradient-to-r from-primary to-accent px-8 text-primary-foreground shadow-lg transition-all hover:scale-105 hover:shadow-xl"
+          <Link
+            href="/"
+            className="group inline-flex items-center gap-3 rounded-full bg-deep px-7 py-4 text-base font-bold text-primary-foreground transition-transform hover:-translate-y-0.5"
           >
-            <Link href="/">Back to Home</Link>
-          </Button>
+            Back to Recovery Fest 2026
+            <ArrowRight className="size-5 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+          </Link>
         </div>
       </section>
     </div>

@@ -1,127 +1,87 @@
-'use client'
+import { Accessibility, Car, Facebook, Navigation, Phone, Users } from 'lucide-react'
+import { DIRECTIONS_URL, EVENT } from '@/lib/event'
 
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
-import { Button } from '@/components/ui/button'
-import { MapPin, Navigation, Facebook } from 'lucide-react'
+const embedUrl = `https://maps.google.com/maps?q=${encodeURIComponent(`${EVENT.street}, ${EVENT.city}`)}&z=15&output=embed`
+
+const amenities = [
+  { icon: Car, label: 'Free on-site parking' },
+  { icon: Accessibility, label: 'Wheelchair accessible' },
+  { icon: Accessibility, label: 'ADA compliant facilities' },
+  { icon: Users, label: 'Family-friendly' },
+]
 
 export function VenueMap() {
-  const venueAddress = '104 Clover St, Holland, MI 49423'
-  const googleMapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(venueAddress)}`
-  const embedUrl = `https://maps.google.com/maps?q=${encodeURIComponent(venueAddress)}&z=15&output=embed`
-
   return (
-    <section id="location" className="relative bg-background px-4 py-20">
+    <section id="location" className="bg-muted px-4 py-24 md:py-32">
       <div className="container mx-auto max-w-6xl">
-        <div className="mb-10 text-center">
-          <span className="mb-3 inline-block rounded-full bg-accent/10 px-4 py-1 text-xs font-bold uppercase tracking-widest text-accent">
-            Get There
-          </span>
-          <h2 className="font-heading text-4xl font-bold text-foreground md:text-5xl">
-            Location &amp; Directions
-          </h2>
-        </div>
+        <p className="mb-5 text-sm font-bold uppercase tracking-[0.2em] text-accent">Get there</p>
+        <h2 className="font-heading display-tight text-4xl font-extrabold md:text-7xl">Location &amp; directions</h2>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          {/* Map */}
-          <div className="lg:col-span-2">
-            <Card className="overflow-hidden rounded-2xl border-none shadow-xl ring-1 ring-border">
-              <div className="relative w-full h-[450px]">
-                <iframe
-                  src={embedUrl}
-                  width="100%"
-                  height="100%"
-                  style={{ border: 0 }}
-                  allowFullScreen
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                  title="Venue Location Map"
-                  className="absolute inset-0"
-                />
-              </div>
-            </Card>
+        <div className="mt-14 grid gap-4 lg:grid-cols-12">
+          <div className="relative min-h-[26rem] overflow-hidden rounded-[2rem] bg-card ring-1 ring-border lg:col-span-7 lg:min-h-full">
+            <iframe
+              src={embedUrl}
+              style={{ border: 0 }}
+              allowFullScreen
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              title="Map of The Salvation Army, 104 Clover St, Holland, MI"
+              className="absolute inset-0 h-full w-full"
+            />
           </div>
 
-          {/* Venue Information */}
-          <div className="space-y-6">
-            <Card className="rounded-2xl border-primary/20 shadow-lg card-lift">
-              <CardHeader className="bg-primary/5">
-                <CardTitle className="flex items-center gap-2 text-xl">
-                  <MapPin className="h-5 w-5 text-primary" />
-                  Venue Details
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-4 p-6">
-                <div>
-                  <h3 className="mb-2 text-lg font-bold text-foreground">The Salvation Army</h3>
-                  <p className="text-sm leading-relaxed text-muted-foreground">
-                    104 Clover St<br />
-                    Holland, MI 49423
-                  </p>
-                </div>
+          <div className="flex flex-col gap-4 lg:col-span-5">
+            <div className="rounded-[2rem] bg-secondary p-7 text-secondary-foreground md:p-9">
+              <p className="text-xs font-bold uppercase tracking-[0.18em]">Venue</p>
+              <h3 className="font-heading display-tight mt-2 text-4xl font-extrabold">{EVENT.venue}</h3>
+              <p className="mt-2 text-lg font-medium">
+                {EVENT.street}, {EVENT.city}
+              </p>
+              <p className="mt-6 font-bold">{EVENT.dateLong}</p>
+              <p className="font-medium">3:00pm &ndash; 6:00pm</p>
+              <a
+                href={DIRECTIONS_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-7 inline-flex items-center gap-2 rounded-full bg-secondary-foreground px-7 py-3.5 font-bold text-secondary transition-transform hover:scale-[1.04] active:scale-95"
+              >
+                <Navigation className="h-5 w-5" aria-hidden="true" />
+                Get directions
+              </a>
+            </div>
 
-                <div>
-                  <h4 className="mb-2 font-semibold text-foreground">Event Date &amp; Time</h4>
-                  <p className="text-sm text-muted-foreground">
-                    <strong className="text-foreground">Wednesday, September 9, 2026</strong><br />
-                    3:00pm – 6:00pm
-                  </p>
-                </div>
+            <div className="rounded-[2rem] bg-card p-7 ring-1 ring-border md:p-9">
+              <h3 className="font-heading text-2xl font-bold">Parking &amp; accessibility</h3>
+              <ul className="mt-5 grid gap-3 sm:grid-cols-2">
+                {amenities.map((item) => (
+                  <li key={item.label} className="flex items-center gap-3 text-sm font-medium">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-accent/10 text-accent">
+                      <item.icon className="h-4 w-4" aria-hidden="true" />
+                    </span>
+                    {item.label}
+                  </li>
+                ))}
+              </ul>
+            </div>
 
-                <Button
-                  asChild
-                  className="w-full rounded-full bg-primary text-primary-foreground hover:bg-primary/90"
-                >
-                  <a
-                    href={googleMapsUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center justify-center gap-2"
-                  >
-                    <Navigation className="h-4 w-4" />
-                    Get Directions
-                  </a>
-                </Button>
-              </CardContent>
-            </Card>
-
-            <Card className="rounded-2xl shadow-lg card-lift">
-              <CardHeader>
-                <CardTitle className="font-heading text-2xl font-bold text-accent">Parking &amp; Accessibility</CardTitle>
-              </CardHeader>
-              <CardContent className="p-6">
-                <ul className="space-y-3 text-base text-muted-foreground">
-                  <li>• Free parking available on-site</li>
-                  <li>• Wheelchair accessible venue</li>
-                  <li>• ADA compliant facilities</li>
-                  <li>• Family-friendly environment</li>
-                </ul>
-              </CardContent>
-            </Card>
-
-            <Card className="rounded-2xl bg-muted shadow-lg">
-              <CardContent className="space-y-4 p-6">
-                <p className="text-base text-muted-foreground">
-                  <strong className="text-lg text-foreground">Need help finding us?</strong><br />
-                  <span className="text-base">Call us at{' '}
-                    <a
-                      href="tel:6164945545"
-                      className="font-semibold text-primary hover:underline"
-                    >
-                      (616) 494-5545
-                    </a>
-                  </span>
-                </p>
+            <div className="rounded-[2rem] bg-deep p-7 text-primary-foreground md:p-9">
+              <h3 className="font-heading text-2xl font-bold">Need help finding us?</h3>
+              <div className="mt-4 flex flex-col gap-3 font-semibold">
+                <a href={EVENT.phoneHref} className="inline-flex items-center gap-3 hover:text-secondary">
+                  <Phone className="h-5 w-5 text-secondary" aria-hidden="true" />
+                  {EVENT.phone}
+                </a>
                 <a
-                  href="https://www.facebook.com/RFLakeshore"
+                  href={EVENT.facebook}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-2 text-primary transition-colors hover:text-primary/80"
+                  className="inline-flex items-center gap-3 hover:text-secondary"
                 >
-                  <Facebook className="h-5 w-5" />
-                  <span className="font-medium">RecoveryFest on the LakeShore | Facebook</span>
+                  <Facebook className="h-5 w-5 text-secondary" aria-hidden="true" />
+                  RecoveryFest on the LakeShore
                 </a>
-              </CardContent>
-            </Card>
+              </div>
+            </div>
           </div>
         </div>
       </div>
