@@ -1,19 +1,19 @@
+import { cn } from '@/lib/utils'
 import { SunRays } from '@/components/sun-rays'
 import { YouTubeEmbed } from '@/components/youtube-embed'
 
 type Video =
-  | { type: 'youtube'; id: string; title: string; offset: string }
-  | { type: 'file'; id: string; title: string; src: string; offset: string }
+  | { type: 'youtube'; id: string; title: string }
+  | { type: 'file'; id: string; title: string; src: string }
 
 const videos: Video[] = [
-  { type: 'youtube', id: '9hybir7nolQ', title: 'Recovery Fest Experience', offset: '' },
-  { type: 'youtube', id: 'ZSF2bYwcl_o', title: 'Recovery Fest Highlights', offset: 'md:mt-16' },
+  { type: 'youtube', id: '9hybir7nolQ', title: 'Recovery Fest Experience' },
+  { type: 'youtube', id: 'ZSF2bYwcl_o', title: 'Recovery Fest Highlights' },
   {
     type: 'file',
     id: 'recovery-fest-2026-reel',
     title: 'Recovery Fest 2026 Reel',
     src: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/RF%20Reel-wPjzjagjZ38boFsYyzXni3RSv3XbVL.mp4',
-    offset: '',
   },
 ]
 
@@ -36,7 +36,10 @@ export function Videos() {
 
         <div className="mt-14 grid gap-8 md:grid-cols-2">
           {videos.map((video) => (
-            <figure key={video.id} className={`reveal ${video.offset}`}>
+            <figure
+              key={video.id}
+              className={cn('reveal', video.type === 'file' && 'mx-auto w-full max-w-sm md:col-span-2')}
+            >
               {video.type === 'youtube' ? (
                 <YouTubeEmbed
                   videoId={video.id}
