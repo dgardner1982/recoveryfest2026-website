@@ -1,102 +1,80 @@
 'use client'
 
-import Link from 'next/link'
-import Image from 'next/image'
-import { Button } from '@/components/ui/button'
-import { Menu, X, HeartHandshake } from 'lucide-react'
 import { useState } from 'react'
-import { cn } from '@/lib/utils'
+import Link from 'next/link'
+import { Menu, X, Heart } from 'lucide-react'
+import { Logo } from '@/components/logo'
+import { EVENT } from '@/lib/event'
 
-const navLinks = [
+const links = [
   { href: '/', label: 'Home' },
   { href: '/gallery', label: 'Gallery' },
+  { href: '/tshirt-contest', label: 'T-Shirt Contest' },
+  { href: '/#location', label: 'Location' },
 ]
 
 export function Header() {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const [open, setOpen] = useState(false)
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-border/60 bg-background/90 backdrop-blur-md">
-      <div className="h-1 w-full bg-gradient-to-r from-primary via-accent to-secondary" />
-      <div className="container mx-auto px-4">
-        <div className="flex h-20 items-center justify-between gap-4">
-          {/* Logo */}
-          <Link href="/" className="flex items-center gap-3 transition-transform hover:scale-[1.02]">
-            <div className="relative h-12 w-12 overflow-hidden rounded-full ring-2 ring-primary/20 sm:h-14 sm:w-14">
-              <Image
-                src="/images/recovery-fest-logo.png"
-                alt="Recovery Fest logo"
-                fill
-                className="object-cover"
-                priority
-              />
-            </div>
-            <div className="hidden flex-col leading-tight sm:flex">
-              <span className="font-heading text-xl font-bold tracking-tight text-primary">Recovery Fest</span>
-              <span className="text-xs font-medium uppercase tracking-widest text-muted-foreground">Est. 2003 &middot; Holland, MI</span>
-            </div>
+    <header className="fixed inset-x-0 top-3 z-50 px-3 md:top-5 md:px-6">
+      <div className="mx-auto max-w-6xl rounded-[1.75rem] border border-white/40 bg-background/85 shadow-[0_8px_40px_-12px_rgba(40,20,90,0.35)] backdrop-blur-xl">
+        <div className="flex items-center justify-between gap-4 py-2 pl-4 pr-2 md:pl-6">
+          <Link href="/" className="flex items-center gap-3" onClick={() => setOpen(false)}>
+            <Logo className="h-10 md:h-11" priority />
+            <span className="sr-only">Recovery Fest home</span>
           </Link>
 
-          {/* Desktop Navigation */}
-          <nav className="hidden items-center gap-2 md:flex">
-            {navLinks.map((link) => (
-              <Button
-                key={link.href}
-                asChild
-                variant="ghost"
-                className="rounded-full px-4 font-semibold text-foreground hover:bg-primary/10 hover:text-primary"
-              >
-                <Link href={link.href}>{link.label}</Link>
-              </Button>
-            ))}
-            <Button
-              asChild
-              className="ml-2 rounded-full bg-gradient-to-r from-secondary to-secondary/80 px-6 font-bold text-secondary-foreground shadow-md shadow-secondary/30 transition-all hover:scale-105 hover:shadow-lg"
-            >
-              <Link href="https://zeffy.com/en-US/donation-form/recovery-fest" target="_blank" rel="noopener noreferrer">
-                <HeartHandshake className="h-4 w-4" data-icon="inline-start" />
-                Donate Now
-              </Link>
-            </Button>
-          </nav>
-
-          {/* Mobile Menu Button */}
-          <button
-            className="rounded-full p-2 text-foreground hover:bg-primary/10 md:hidden"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            aria-label="Toggle menu"
-            aria-expanded={mobileMenuOpen}
-          >
-            {mobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-          </button>
-        </div>
-
-        {/* Mobile Navigation */}
-        {mobileMenuOpen && (
-          <nav className="flex flex-col gap-2 border-t border-border/60 py-4 md:hidden">
-            {navLinks.map((link) => (
+          <nav aria-label="Primary" className="hidden items-center gap-1 md:flex">
+            {links.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
-                className="rounded-lg px-3 py-2 text-sm font-semibold text-foreground transition-colors hover:bg-primary/10 hover:text-primary"
-                onClick={() => setMobileMenuOpen(false)}
+                className="rounded-full px-4 py-2 text-sm font-semibold text-foreground/75 transition-colors hover:bg-primary/10 hover:text-primary"
               >
                 {link.label}
               </Link>
             ))}
-            <Button
-              asChild
-              className="mt-2 w-full rounded-full bg-gradient-to-r from-secondary to-secondary/80 font-bold text-secondary-foreground shadow-md"
+          </nav>
+
+          <div className="flex items-center gap-2">
+            <a
+              href={EVENT.donateUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-full bg-secondary px-5 py-2.5 text-sm font-bold text-secondary-foreground transition-transform hover:scale-[1.04] active:scale-95"
             >
-              <Link
-                href="https://zeffy.com/en-US/donation-form/recovery-fest"
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                Donate Now
-              </Link>
-            </Button>
+              <Heart className="h-4 w-4 fill-current" aria-hidden="true" />
+              Donate
+            </a>
+            <button
+              type="button"
+              onClick={() => setOpen((v) => !v)}
+              aria-expanded={open}
+              aria-controls="mobile-nav"
+              aria-label={open ? 'Close menu' : 'Open menu'}
+              className="flex h-10 w-10 items-center justify-center rounded-full text-foreground hover:bg-primary/10 md:hidden"
+            >
+              {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            </button>
+          </div>
+        </div>
+
+        {open && (
+          <nav id="mobile-nav" aria-label="Mobile" className="border-t border-border px-3 pb-3 pt-2 md:hidden">
+            <ul className="flex flex-col">
+              {links.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    onClick={() => setOpen(false)}
+                    className="block rounded-xl px-4 py-3 font-heading text-xl font-bold text-foreground hover:bg-primary/10"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </nav>
         )}
       </div>

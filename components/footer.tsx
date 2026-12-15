@@ -1,81 +1,103 @@
 import Link from 'next/link'
-import Image from 'next/image'
-import { Facebook, Mail, Phone, MapPin } from 'lucide-react'
+import { Facebook, Mail, MapPin, Phone } from 'lucide-react'
+import { Logo } from '@/components/logo'
+import { SunRays } from '@/components/sun-rays'
+import { EVENT } from '@/lib/event'
+
+const explore = [
+  { href: '/', label: 'Home' },
+  { href: '/gallery', label: 'Photo Gallery' },
+  { href: '/tshirt-contest', label: 'T-Shirt Contest' },
+  { href: EVENT.donateUrl, label: 'Donate', external: true },
+]
 
 export function Footer() {
   return (
-    <footer className="relative overflow-hidden bg-foreground text-background">
-      <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-primary via-accent to-secondary" />
-      <div className="container mx-auto max-w-7xl px-4 py-12">
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-4">
-          {/* Brand */}
-          <div className="space-y-3 md:col-span-2">
-            <div className="flex items-center gap-3">
-              <div className="relative h-10 w-10 overflow-hidden rounded-full ring-2 ring-background/20">
-                <Image src="/images/recovery-fest-logo.png" alt="Recovery Fest logo" fill className="object-cover" />
-              </div>
-              <span className="font-heading text-2xl font-bold">Recovery Fest</span>
-            </div>
-            <p className="max-w-sm text-sm leading-relaxed text-background/70">
-              Building a stronger, connected recovery community—one free, family-friendly festival at a time.
-              Twenty-three years of hope, connection, and celebration in Holland, MI.
+    <footer className="relative isolate overflow-hidden bg-deep text-primary-foreground">
+      <SunRays className="-bottom-[60%] -left-[25%] -z-10 w-[90vmax] opacity-20" />
+
+      <div className="container mx-auto max-w-6xl px-4 pt-20">
+        <div className="grid gap-14 md:grid-cols-12">
+          <div className="md:col-span-5">
+            <Logo variant="light" className="h-24" />
+            <p className="mt-6 max-w-sm text-lg leading-relaxed text-primary-foreground/75 text-pretty">
+              A free, family-friendly recovery community celebration in Holland, Michigan. Twenty-three years of
+              hope, connection, and celebration.
             </p>
             <a
-              href="https://www.facebook.com/RFLakeshore"
+              href={EVENT.facebook}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-background/10 px-4 py-2 text-sm font-medium transition-colors hover:bg-background/20"
+              className="mt-6 inline-flex items-center gap-2 rounded-full border border-white/25 px-5 py-2.5 text-sm font-semibold transition-colors hover:bg-white/10"
             >
-              <Facebook className="h-4 w-4" />
-              RecoveryFest on the LakeShore
+              <Facebook className="h-4 w-4" aria-hidden="true" />
+              Recovery Fest on the Lakeshore
             </a>
           </div>
 
-          {/* Quick Links */}
-          <div>
-            <h3 className="mb-4 font-heading text-sm font-bold uppercase tracking-widest text-secondary">Explore</h3>
-            <ul className="space-y-2 text-sm text-background/80">
-              <li><Link href="/" className="transition-colors hover:text-secondary">Home</Link></li>
-              <li><Link href="/gallery" className="transition-colors hover:text-secondary">Photo Gallery</Link></li>
-              <li><Link href="/tshirt-contest" className="transition-colors hover:text-secondary">T-Shirt Contest</Link></li>
-              <li>
-                <a
-                  href="https://zeffy.com/en-US/donation-form/recovery-fest"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="transition-colors hover:text-secondary"
-                >
-                  Donate
-                </a>
-              </li>
+          <nav aria-label="Footer" className="md:col-span-3 md:col-start-7">
+            <h2 className="mb-5 text-xs font-bold uppercase tracking-[0.2em] text-secondary">Explore</h2>
+            <ul className="space-y-3 font-heading text-2xl font-bold">
+              {explore.map((item) => (
+                <li key={item.label}>
+                  {item.external ? (
+                    <a
+                      href={item.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="transition-colors hover:text-secondary"
+                    >
+                      {item.label}
+                    </a>
+                  ) : (
+                    <Link href={item.href} className="transition-colors hover:text-secondary">
+                      {item.label}
+                    </Link>
+                  )}
+                </li>
+              ))}
             </ul>
-          </div>
+          </nav>
 
-          {/* Contact */}
-          <div>
-            <h3 className="mb-4 font-heading text-sm font-bold uppercase tracking-widest text-secondary">Get in Touch</h3>
-            <ul className="space-y-3 text-sm text-background/80">
-              <li className="flex items-start gap-2">
-                <Phone className="mt-0.5 h-4 w-4 flex-shrink-0 text-accent" />
-                <a href="tel:6164945545" className="transition-colors hover:text-secondary">(616) 494-5545</a>
-              </li>
-              <li className="flex items-start gap-2">
-                <Mail className="mt-0.5 h-4 w-4 flex-shrink-0 text-accent" />
-                <a href="mailto:RecoveryFestMI@Gmail.com" className="break-all transition-colors hover:text-secondary">
-                  RecoveryFestMI@Gmail.com
+          <div className="md:col-span-3">
+            <h2 className="mb-5 text-xs font-bold uppercase tracking-[0.2em] text-secondary">Get in touch</h2>
+            <ul className="space-y-4 text-primary-foreground/85">
+              <li className="flex items-start gap-3">
+                <Phone className="mt-1 h-4 w-4 shrink-0 text-secondary" aria-hidden="true" />
+                <a href={EVENT.phoneHref} className="hover:text-secondary">
+                  {EVENT.phone}
                 </a>
               </li>
-              <li className="flex items-start gap-2">
-                <MapPin className="mt-0.5 h-4 w-4 flex-shrink-0 text-accent" />
-                <span>The Salvation Army<br />104 Clover St, Holland, MI 49423</span>
+              <li className="flex items-start gap-3">
+                <Mail className="mt-1 h-4 w-4 shrink-0 text-secondary" aria-hidden="true" />
+                <a href={`mailto:${EVENT.email}`} className="break-all hover:text-secondary">
+                  {EVENT.email}
+                </a>
+              </li>
+              <li className="flex items-start gap-3">
+                <MapPin className="mt-1 h-4 w-4 shrink-0 text-secondary" aria-hidden="true" />
+                <span>
+                  {EVENT.venue}
+                  <br />
+                  {EVENT.street}
+                  <br />
+                  {EVENT.city}
+                </span>
               </li>
             </ul>
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-background/15 pt-6 text-xs text-background/60 sm:flex-row">
+        <p
+          aria-hidden="true"
+          className="font-heading display-tight mt-20 select-none text-[clamp(3.5rem,15.5vw,13rem)] font-extrabold text-secondary/95"
+        >
+          Recovery Fest
+        </p>
+
+        <div className="flex flex-col gap-2 border-t border-white/15 py-6 text-sm text-primary-foreground/60 md:flex-row md:items-center md:justify-between">
           <p>&copy; {new Date().getFullYear()} Recovery Fest. All rights reserved.</p>
-          <p>Made with hope, in Holland, MI.</p>
+          <p>Made with hope in Holland, MI</p>
         </div>
       </div>
     </footer>

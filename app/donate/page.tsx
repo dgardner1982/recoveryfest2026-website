@@ -1,316 +1,233 @@
 'use client'
 
 import { useState } from 'react'
-import Image from 'next/image'
-import { Button } from '@/components/ui/button'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import { Heart, Gift, CalendarDays, Mail, Phone } from 'lucide-react'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
-import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
 import { Checkbox } from '@/components/ui/checkbox'
-import { Heart, Users, Gift, Calendar } from 'lucide-react'
+import { PageHero } from '@/components/page-hero'
+
+const predefinedAmounts = ['25', '50', '100', '250', '500']
+
+const impact = [
+  { amount: '$25', text: 'Provides recovery resources and materials for 5 individuals' },
+  { amount: '$50', text: 'Sponsors meals and refreshments for festival attendees' },
+  { amount: '$100', text: 'Helps fund entertainment and activities for families' },
+  { amount: '$250+', text: 'Supports outreach programs and community connections' },
+]
 
 export default function DonatePage() {
-  const [donationType, setDonationType] = useState('one-time')
+  const [donationType, setDonationType] = useState<'one-time' | 'monthly'>('one-time')
   const [amount, setAmount] = useState('50')
   const [customAmount, setCustomAmount] = useState('')
 
-  const predefinedAmounts = ['25', '50', '100', '250', '500']
+  const total = customAmount || amount || '0'
 
   return (
     <div className="w-full">
-      {/* Hero Section */}
-      <section className="relative flex h-[400px] items-center justify-center overflow-hidden">
-        <div className="absolute inset-0 z-10 bg-gradient-to-r from-primary/92 to-accent/80" />
-        <Image
-          src="/donate-hero.jpg"
-          alt="Support Recovery"
-          fill
-          className="object-cover mix-blend-luminosity"
-          priority
-        />
-        <div className="relative z-20 mx-auto max-w-4xl px-4 text-center text-primary-foreground">
-          <span className="mb-4 inline-flex items-center gap-2 rounded-full bg-background/15 px-4 py-1.5 text-xs font-bold uppercase tracking-widest backdrop-blur-sm">
-            Every Gift Matters
-          </span>
-          <h1 className="mb-6 font-heading text-5xl font-bold text-balance md:text-6xl">
-            Make a Difference Today
-          </h1>
-          <p className="text-xl text-balance text-primary-foreground/90 md:text-2xl">
-            Your donation helps bring hope and healing to our community
-          </p>
-        </div>
-      </section>
+      <PageHero kicker="Every gift matters" title={<>Make a <span className="text-secondary">difference</span> today</>}>
+        Your donation keeps Recovery Fest free for everyone and brings hope and healing to our community.
+      </PageHero>
 
-      {/* Main Content */}
-      <section className="bg-background px-4 py-16">
-        <div className="container mx-auto max-w-6xl">
-          <div className="grid grid-cols-1 gap-12 lg:grid-cols-3">
-            {/* Donation Form */}
-            <div className="lg:col-span-2">
-              <Card className="rounded-2xl border-none shadow-xl">
-                <CardHeader className="bg-primary/5">
-                  <CardTitle className="font-heading text-3xl text-foreground">Donate to Recovery Fest</CardTitle>
-                  <p className="mt-2 text-muted-foreground">
-                    Every contribution makes a meaningful impact in supporting recovery and strengthening our community.
-                  </p>
-                </CardHeader>
-                <CardContent className="p-8">
-                  <form className="space-y-8">
-                    {/* Donation Type */}
-                    <div>
-                      <Label className="mb-4 block text-lg font-semibold">Donation Type</Label>
-                      <RadioGroup value={donationType} onValueChange={setDonationType} className="flex gap-4">
-                        <div className="flex items-center space-x-2">
-                          <RadioGroupItem value="one-time" id="one-time" />
-                          <Label htmlFor="one-time" className="cursor-pointer">One-Time</Label>
-                        </div>
-                        <div className="flex items-center space-x-2">
-                          <RadioGroupItem value="monthly" id="monthly" />
-                          <Label htmlFor="monthly" className="cursor-pointer">Monthly</Label>
-                        </div>
-                      </RadioGroup>
-                    </div>
+      <section className="bg-background px-4 py-16 md:py-24">
+        <div className="container mx-auto grid max-w-6xl gap-10 lg:grid-cols-[1.4fr_1fr] lg:gap-14">
+          <form className="rounded-[2rem] border border-border bg-card p-6 shadow-[0_30px_80px_-40px_oklch(0.3_0.12_292/0.35)] md:p-10">
+            <h2 className="font-heading display-tight text-3xl font-extrabold md:text-4xl">Donate to Recovery Fest</h2>
+            <p className="mt-3 text-muted-foreground">
+              Every contribution makes a meaningful impact in supporting recovery and strengthening our community.
+            </p>
 
-                    {/* Amount Selection */}
-                    <div>
-                      <Label className="mb-4 block text-lg font-semibold">Select Amount</Label>
-                      <div className="mb-4 grid grid-cols-3 gap-3 md:grid-cols-5">
-                        {predefinedAmounts.map((amt) => (
-                          <button
-                            key={amt}
-                            type="button"
-                            onClick={() => {
-                              setAmount(amt)
-                              setCustomAmount('')
-                            }}
-                            className={`rounded-xl border-2 px-4 py-3 font-semibold transition-all ${
-                              amount === amt && !customAmount
-                                ? 'border-primary bg-primary text-primary-foreground shadow-md'
-                                : 'border-border hover:border-primary'
-                            }`}
-                          >
-                            ${amt}
-                          </button>
-                        ))}
-                      </div>
-                      <div>
-                        <Label htmlFor="custom-amount" className="mb-2 block">Custom Amount</Label>
-                        <div className="relative">
-                          <span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">$</span>
-                          <Input
-                            id="custom-amount"
-                            type="number"
-                            placeholder="Enter custom amount"
-                            value={customAmount}
-                            onChange={(e) => {
-                              setCustomAmount(e.target.value)
-                              setAmount('')
-                            }}
-                            className="rounded-xl pl-8"
-                          />
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Personal Information */}
-                    <div>
-                      <Label className="mb-4 block text-lg font-semibold">Your Information</Label>
-                      <div className="space-y-4">
-                        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-                          <div>
-                            <Label htmlFor="first-name">First Name *</Label>
-                            <Input id="first-name" className="rounded-xl" required />
-                          </div>
-                          <div>
-                            <Label htmlFor="last-name">Last Name *</Label>
-                            <Input id="last-name" className="rounded-xl" required />
-                          </div>
-                        </div>
-                        <div>
-                          <Label htmlFor="email">Email Address *</Label>
-                          <Input id="email" type="email" className="rounded-xl" required />
-                        </div>
-                        <div>
-                          <Label htmlFor="phone">Phone Number</Label>
-                          <Input id="phone" type="tel" className="rounded-xl" />
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Payment Information */}
-                    <div>
-                      <Label className="mb-4 block text-lg font-semibold">Payment Information</Label>
-                      <div className="space-y-4">
-                        <div>
-                          <Label htmlFor="card-number">Card Number *</Label>
-                          <Input id="card-number" className="rounded-xl" placeholder="1234 5678 9012 3456" required />
-                        </div>
-                        <div className="grid grid-cols-2 gap-4">
-                          <div>
-                            <Label htmlFor="expiry">Expiry Date *</Label>
-                            <Input id="expiry" className="rounded-xl" placeholder="MM/YY" required />
-                          </div>
-                          <div>
-                            <Label htmlFor="cvv">CVV *</Label>
-                            <Input id="cvv" className="rounded-xl" placeholder="123" required />
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Additional Options */}
-                    <div className="space-y-4">
-                      <div className="flex items-center space-x-2">
-                        <Checkbox id="anonymous" />
-                        <Label htmlFor="anonymous" className="cursor-pointer">
-                          Make this donation anonymous
-                        </Label>
-                      </div>
-                      <div className="flex items-center space-x-2">
-                        <Checkbox id="newsletter" />
-                        <Label htmlFor="newsletter" className="cursor-pointer">
-                          Subscribe to Recovery Fest updates
-                        </Label>
-                      </div>
-                    </div>
-
-                    {/* Submit Button */}
-                    <Button
-                      type="submit"
-                      size="lg"
-                      className="w-full rounded-full bg-gradient-to-r from-primary to-accent text-lg text-primary-foreground shadow-lg transition-all hover:scale-[1.01] hover:shadow-xl"
-                    >
-                      Complete Donation of ${customAmount || amount || '0'}
-                    </Button>
-
-                    <p className="text-center text-sm text-muted-foreground">
-                      Your donation is tax-deductible. Recovery Fest is a 501(c)3 nonprofit organization.
-                    </p>
-                  </form>
-                </CardContent>
-              </Card>
-            </div>
-
-            {/* Sidebar */}
-            <div className="space-y-6">
-              {/* Impact Card */}
-              <Card className="card-lift rounded-2xl border-primary/20 shadow-lg">
-                <CardHeader className="bg-primary/5">
-                  <CardTitle className="flex items-center gap-2 text-xl">
-                    <Heart className="h-5 w-5 text-primary" />
-                    Your Impact
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-4 p-6">
-                  <div className="flex items-start gap-3">
-                    <Gift className="mt-1 h-5 w-5 flex-shrink-0 text-secondary" />
-                    <div>
-                      <p className="font-semibold">$25</p>
-                      <p className="text-sm text-muted-foreground">Provides recovery resources and materials for 5 individuals</p>
-                    </div>
-                  </div>
-                  <div className="flex items-start gap-3">
-                    <Gift className="mt-1 h-5 w-5 flex-shrink-0 text-secondary" />
-                    <div>
-                      <p className="font-semibold">$50</p>
-                      <p className="text-sm text-muted-foreground">Sponsors meals and refreshments for festival attendees</p>
-                    </div>
-                  </div>
-                  <div className="flex items-start gap-3">
-                    <Gift className="mt-1 h-5 w-5 flex-shrink-0 text-secondary" />
-                    <div>
-                      <p className="font-semibold">$100</p>
-                      <p className="text-sm text-muted-foreground">Helps fund entertainment and activities for families</p>
-                    </div>
-                  </div>
-                  <div className="flex items-start gap-3">
-                    <Gift className="mt-1 h-5 w-5 flex-shrink-0 text-secondary" />
-                    <div>
-                      <p className="font-semibold">$250+</p>
-                      <p className="text-sm text-muted-foreground">Supports outreach programs and community connections</p>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-
-              {/* Why Donate Card */}
-              <Card className="card-lift rounded-2xl shadow-lg">
-                <CardHeader className="bg-accent/5">
-                  <CardTitle className="flex items-center gap-2 text-xl">
-                    <Users className="h-5 w-5 text-accent" />
-                    Why Donate?
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="p-6">
-                  <p className="text-sm leading-relaxed text-muted-foreground">
-                    Recovery Fest is completely FREE for all attendees. Your generous donations ensure we can continue
-                    providing live music, inspiring speakers, food, activities, and essential recovery resources to
-                    thousands of community members each year. Together, we break stigma and build hope.
-                  </p>
-                </CardContent>
-              </Card>
-
-              {/* Event Info Card */}
-              <Card className="rounded-2xl bg-gradient-to-br from-primary to-accent text-primary-foreground shadow-lg">
-                <CardHeader>
-                  <CardTitle className="flex items-center gap-2 text-xl">
-                    <Calendar className="h-5 w-5" />
-                    Event Details
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-2 p-6">
-                  <div>
-                    <p className="font-semibold">Date</p>
-                    <p className="text-sm">Wednesday, September 9, 2026</p>
-                  </div>
-                  <div>
-                    <p className="font-semibold">Time</p>
-                    <p className="text-sm">3:00pm – 6:00pm</p>
-                  </div>
-                  <div>
-                    <p className="font-semibold">Location</p>
-                    <p className="text-sm">The Salvation Army<br />104 Clover St<br />Holland, MI 49423</p>
-                  </div>
-                </CardContent>
-              </Card>
-
-              {/* Contact Card */}
-              <Card className="rounded-2xl shadow-lg">
-                <CardContent className="p-6">
-                  <p className="mb-4 text-sm text-muted-foreground">
-                    Questions about donating or sponsorship opportunities?
-                  </p>
-                  <a
-                    href="mailto:RecoveryFestMI@Gmail.com"
-                    className="font-medium text-primary hover:underline"
+            <fieldset className="mt-10">
+              <legend className="mb-4 text-sm font-bold uppercase tracking-[0.16em] text-primary">Frequency</legend>
+              <div className="grid grid-cols-2 gap-1 rounded-full bg-muted p-1">
+                {(['one-time', 'monthly'] as const).map((type) => (
+                  <button
+                    key={type}
+                    type="button"
+                    aria-pressed={donationType === type}
+                    onClick={() => setDonationType(type)}
+                    className={`rounded-full px-4 py-3 text-sm font-bold transition-colors ${
+                      donationType === type ? 'bg-deep text-primary-foreground shadow' : 'text-muted-foreground hover:text-foreground'
+                    }`}
                   >
-                    RecoveryFestMI@Gmail.com
-                  </a>
-                  <p className="mt-4 text-sm text-muted-foreground">
-                    Or call us at:{' '}
-                    <a href="tel:6164945545" className="text-primary hover:underline">
-                      (616) 494-5545
-                    </a>
-                  </p>
-                </CardContent>
-              </Card>
+                    {type === 'one-time' ? 'One-time' : 'Monthly'}
+                  </button>
+                ))}
+              </div>
+            </fieldset>
+
+            <fieldset className="mt-10">
+              <legend className="mb-4 text-sm font-bold uppercase tracking-[0.16em] text-primary">Amount</legend>
+              <div className="grid grid-cols-3 gap-3 sm:grid-cols-5">
+                {predefinedAmounts.map((amt) => {
+                  const active = amount === amt && !customAmount
+                  return (
+                    <button
+                      key={amt}
+                      type="button"
+                      aria-pressed={active}
+                      onClick={() => {
+                        setAmount(amt)
+                        setCustomAmount('')
+                      }}
+                      className={`rounded-2xl border-2 px-4 py-4 font-heading text-xl font-extrabold transition-all ${
+                        active
+                          ? 'border-secondary bg-secondary text-secondary-foreground shadow-md'
+                          : 'border-border bg-background hover:border-primary'
+                      }`}
+                    >
+                      ${amt}
+                    </button>
+                  )
+                })}
+              </div>
+              <div className="relative mt-4">
+                <Label htmlFor="custom-amount" className="sr-only">Custom amount</Label>
+                <span className="absolute left-5 top-1/2 -translate-y-1/2 font-bold text-muted-foreground">$</span>
+                <Input
+                  id="custom-amount"
+                  type="number"
+                  min="1"
+                  inputMode="decimal"
+                  placeholder="Other amount"
+                  value={customAmount}
+                  onChange={(e) => {
+                    setCustomAmount(e.target.value)
+                    setAmount('')
+                  }}
+                  className="h-14 rounded-2xl pl-10 text-base"
+                />
+              </div>
+            </fieldset>
+
+            <fieldset className="mt-10 space-y-4">
+              <legend className="mb-4 text-sm font-bold uppercase tracking-[0.16em] text-primary">Your information</legend>
+              <div className="grid gap-4 sm:grid-cols-2">
+                <div className="space-y-2">
+                  <Label htmlFor="first-name">First name *</Label>
+                  <Input id="first-name" className="h-12 rounded-xl" required />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="last-name">Last name *</Label>
+                  <Input id="last-name" className="h-12 rounded-xl" required />
+                </div>
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="email">Email address *</Label>
+                <Input id="email" type="email" className="h-12 rounded-xl" required />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="phone">Phone number</Label>
+                <Input id="phone" type="tel" className="h-12 rounded-xl" />
+              </div>
+            </fieldset>
+
+            <fieldset className="mt-10 space-y-4">
+              <legend className="mb-4 text-sm font-bold uppercase tracking-[0.16em] text-primary">Payment</legend>
+              <div className="space-y-2">
+                <Label htmlFor="card-number">Card number *</Label>
+                <Input id="card-number" inputMode="numeric" autoComplete="cc-number" className="h-12 rounded-xl" placeholder="1234 5678 9012 3456" required />
+              </div>
+              <div className="grid grid-cols-2 gap-4">
+                <div className="space-y-2">
+                  <Label htmlFor="expiry">Expiry *</Label>
+                  <Input id="expiry" autoComplete="cc-exp" className="h-12 rounded-xl" placeholder="MM/YY" required />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="cvv">CVV *</Label>
+                  <Input id="cvv" autoComplete="cc-csc" className="h-12 rounded-xl" placeholder="123" required />
+                </div>
+              </div>
+            </fieldset>
+
+            <div className="mt-8 space-y-4">
+              <div className="flex items-center gap-3">
+                <Checkbox id="anonymous" />
+                <Label htmlFor="anonymous" className="cursor-pointer">Make this donation anonymous</Label>
+              </div>
+              <div className="flex items-center gap-3">
+                <Checkbox id="newsletter" />
+                <Label htmlFor="newsletter" className="cursor-pointer">Subscribe to Recovery Fest updates</Label>
+              </div>
             </div>
-          </div>
+
+            <button
+              type="submit"
+              className="mt-10 flex w-full items-center justify-center gap-3 rounded-full bg-secondary px-8 py-5 text-lg font-extrabold text-secondary-foreground transition-transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring"
+            >
+              <Heart className="size-5 fill-current" aria-hidden="true" />
+              Give ${total}
+              {donationType === 'monthly' ? ' / month' : ''}
+            </button>
+            <p className="mt-4 text-center text-sm text-muted-foreground">
+              Your donation is tax-deductible. Recovery Fest is a 501(c)3 nonprofit organization.
+            </p>
+          </form>
+
+          <aside className="flex flex-col gap-6">
+            <div className="rounded-[2rem] bg-primary p-8 text-primary-foreground">
+              <h2 className="font-heading display-tight flex items-center gap-3 text-2xl font-extrabold">
+                <Heart className="size-6 text-secondary" aria-hidden="true" />
+                Your impact
+              </h2>
+              <ul className="mt-6 space-y-5">
+                {impact.map((item) => (
+                  <li key={item.amount} className="flex items-start gap-4">
+                    <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-secondary text-secondary-foreground">
+                      <Gift className="size-5" aria-hidden="true" />
+                    </span>
+                    <div>
+                      <p className="font-heading text-xl font-extrabold">{item.amount}</p>
+                      <p className="text-sm leading-relaxed text-primary-foreground/80">{item.text}</p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="rounded-[2rem] bg-sky p-8 text-secondary-foreground">
+              <h2 className="font-heading display-tight text-2xl font-extrabold">Why donate?</h2>
+              <p className="mt-3 leading-relaxed">
+                Recovery Fest is completely free for everyone. Your gift pays for live music, speakers, food, activities, and the
+                recovery resources thousands of neighbors take home each year.
+              </p>
+            </div>
+
+            <div className="rounded-[2rem] bg-deep p-8 text-primary-foreground">
+              <h2 className="font-heading display-tight flex items-center gap-3 text-2xl font-extrabold">
+                <CalendarDays className="size-6 text-secondary" aria-hidden="true" />
+                Event details
+              </h2>
+              <p className="mt-4 font-bold">Wednesday, September 9, 2026</p>
+              <p className="text-primary-foreground/80">3:00 – 6:00 PM</p>
+              <p className="mt-3 text-primary-foreground/80">
+                The Salvation Army
+                <br />
+                104 Clover St, Holland, MI 49423
+              </p>
+              <div className="mt-6 space-y-2 border-t border-primary-foreground/15 pt-6 text-sm">
+                <a href="mailto:RecoveryFestMI@Gmail.com" className="flex items-center gap-3 font-semibold text-secondary hover:underline">
+                  <Mail className="size-4" aria-hidden="true" />
+                  RecoveryFestMI@Gmail.com
+                </a>
+                <a href="tel:6164945545" className="flex items-center gap-3 font-semibold text-secondary hover:underline">
+                  <Phone className="size-4" aria-hidden="true" />
+                  (616) 494-5545
+                </a>
+              </div>
+            </div>
+          </aside>
         </div>
       </section>
 
-      {/* Thank You Section */}
-      <section className="bg-muted/40 px-4 py-16">
-        <div className="container mx-auto max-w-4xl text-center">
-          <h2 className="mb-6 font-heading text-4xl font-bold text-foreground">
-            Thank You for Your Support
+      <section className="bg-muted px-4 py-16 md:py-24">
+        <div className="container mx-auto max-w-3xl text-center">
+          <h2 className="font-heading display-tight text-4xl font-extrabold text-balance md:text-5xl">
+            Thank you for believing in second chances.
           </h2>
-          <p className="text-lg leading-relaxed text-muted-foreground">
-            Every donation, no matter the size, makes a real difference in the lives of individuals and families
-            affected by addiction. Your generosity helps us create a safe, welcoming environment where hope and healing
-            can flourish. On behalf of everyone in the Recovery Fest community, thank you
-            for believing in second chances and a brighter future.
+          <p className="mt-6 text-lg leading-relaxed text-muted-foreground text-pretty">
+            Every donation, no matter the size, makes a real difference for individuals and families affected by addiction.
+            Your generosity helps us create a safe, welcoming place where hope and healing can flourish.
           </p>
         </div>
       </section>
