@@ -19,7 +19,7 @@ export function Hero() {
         <div className="container mx-auto grid max-w-6xl items-center gap-16 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <p className="animate-rise mb-6 inline-flex items-center gap-2 rounded-full bg-secondary px-4 py-1.5 text-xs font-bold uppercase tracking-[0.18em] text-secondary-foreground">
-              23rd Annual &middot; Holland, Michigan
+              24th Annual &middot; Free Community Celebration
             </p>
 
             <h1 className="animate-rise delay-100 font-heading display-tight text-[clamp(3rem,7.4vw,6.5rem)] font-extrabold text-balance">
@@ -27,8 +27,7 @@ export function Hero() {
             </h1>
 
             <p className="animate-rise delay-200 mt-8 max-w-xl text-lg leading-relaxed text-primary-foreground/80 text-pretty md:text-xl">
-              A free, family-friendly afternoon of food, music, and connection for everyone whose life has been touched by
-              recovery.
+              Stay tuned for Recovery Fest 2027 details
             </p>
 
             <div className="animate-rise delay-300 mt-10 flex flex-wrap items-center gap-3">
