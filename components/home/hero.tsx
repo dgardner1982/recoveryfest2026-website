@@ -4,9 +4,9 @@ import { SunRays } from '@/components/sun-rays'
 import { DIRECTIONS_URL, EVENT } from '@/lib/event'
 
 const facts = [
-  { icon: CalendarDays, label: 'Date', value: 'Wed, Sept 9, 2026' },
+  { icon: CalendarDays, label: 'Date', value: '' },
   { icon: Clock, label: 'Time', value: '3:00 – 6:00 PM' },
-  { icon: MapPin, label: 'Place', value: 'The Salvation Army, Holland' },
+  { icon: MapPin, label: 'Place', value: '' },
   { icon: TicketCheck, label: 'Cost', value: 'Free for everyone' },
 ]
 
