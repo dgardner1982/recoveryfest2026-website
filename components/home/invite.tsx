@@ -8,7 +8,7 @@ export function Invite() {
           <p className="mb-5 text-sm font-bold uppercase tracking-[0.2em] text-accent">24th Annual Event</p>
           <p className="font-heading display-tight text-4xl font-bold text-balance md:text-6xl">
             Mark your calendars! Recovery Fest is happening on{' '}
-            <span className="rounded-lg bg-secondary px-2 [box-decoration-break:clone]">September 9, 2026</span> at The
+            <span className="inline-block rounded-lg bg-secondary px-2 py-1 leading-tight [box-decoration-break:clone]">September 9, 2026</span> at The
             Salvation Army in Holland, MI.
           </p>
           <p className="mt-8 max-w-xl text-lg leading-relaxed text-muted-foreground text-pretty">

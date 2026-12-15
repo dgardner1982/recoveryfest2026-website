@@ -2,8 +2,8 @@ import { SunRays } from '@/components/sun-rays'
 import { YouTubeEmbed } from '@/components/youtube-embed'
 
 const videos = [
-  { id: '9hybir7nolQ', title: 'Recovery Fest Highlights', offset: '' },
-  { id: 'ZSF2bYwcl_o', title: 'Recovery Fest Experience', offset: 'md:mt-16' },
+  { id: '9hybir7nolQ', title: 'Recovery Fest Experience', offset: '' },
+  { id: 'ZSF2bYwcl_o', title: 'Recovery Fest Highlights', offset: 'md:mt-16' },
 ]
 
 export function Videos() {
