@@ -14,9 +14,20 @@ export function Hero() {
   return (
     <>
       <section className="relative isolate overflow-hidden bg-deep px-4 pb-32 pt-36 text-primary-foreground md:pb-40 md:pt-44">
-        <SunRays className="-right-[35%] -top-[55%] -z-10 w-[130vmax] opacity-30 lg:-right-[10%] lg:-top-[70%] lg:w-[95vmax]" />
+        <SunRays className="left-1/2 top-[73%] -z-10 w-[130vmax] -translate-x-1/2 -translate-y-1/2 opacity-30 lg:left-auto lg:-right-[10%] lg:-top-[70%] lg:w-[95vmax] lg:translate-x-0 lg:translate-y-0" />
+        <div className="pointer-events-none absolute left-1/2 top-[73%] z-20 aspect-square w-[130vmax] -translate-x-1/2 -translate-y-1/2 lg:left-auto lg:-right-[10%] lg:-top-[70%] lg:w-[95vmax] lg:translate-x-0 lg:translate-y-0">
+          <Image
+            src="/images/logo-light.png"
+            alt="Recovery Fest logo"
+            width={1648}
+            height={1452}
+            priority
+            sizes="(min-width: 1024px) 28vw, 30vw"
+            className="absolute left-1/2 top-1/2 h-auto w-[23%] -translate-x-1/2 -translate-y-1/2"
+          />
+        </div>
 
-        <div className="container mx-auto grid max-w-6xl items-center gap-16 lg:grid-cols-12">
+        <div className="relative z-10 container mx-auto grid max-w-6xl items-center gap-16 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <p className="animate-rise mb-6 inline-flex items-center gap-2 rounded-full bg-secondary px-4 py-1.5 text-xs font-bold uppercase tracking-[0.18em] text-secondary-foreground">
               24th Annual &middot; Free Community Celebration
@@ -52,7 +63,7 @@ export function Hero() {
             </div>
           </div>
 
-          <div className="animate-rise delay-200 relative mx-auto h-[26rem] w-full max-w-md sm:h-[32rem] lg:col-span-5 lg:max-w-none">
+          <div className="animate-rise delay-200 relative mx-auto h-[26rem] w-full max-w-md sm:h-[32rem] lg:col-span-5 lg:-translate-x-16 lg:max-w-none">
             <div
               className="animate-float-slow absolute right-0 top-0 aspect-[4/5] w-[74%] overflow-hidden rounded-[2rem] shadow-2xl ring-1 ring-white/20"
               style={{ '--r': '3deg', rotate: '3deg' } as React.CSSProperties}
