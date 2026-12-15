@@ -1,5 +1,5 @@
 import Image from 'next/image'
-import { ArrowRight, CalendarDays, Clock, Heart, MapPin, Navigation, TicketCheck, TriangleAlert } from 'lucide-react'
+import { CalendarDays, Clock, Heart, MapPin, Navigation, TicketCheck } from 'lucide-react'
 import { SunRays } from '@/components/sun-rays'
 import { DIRECTIONS_URL, EVENT } from '@/lib/event'
 
@@ -23,7 +23,7 @@ export function Hero() {
             </p>
 
             <h1 className="animate-rise delay-100 font-heading display-tight text-[clamp(3rem,7.4vw,6.5rem)] font-extrabold text-balance">
-              Join us in <span className="text-secondary">celebration</span> at Recovery Fest 2026
+              Join us in <span className="text-secondary">celebration</span> at Recovery Fest 2027
             </h1>
 
             <p className="animate-rise delay-200 mt-8 max-w-xl text-lg leading-relaxed text-primary-foreground/80 text-pretty md:text-xl">
@@ -50,18 +50,6 @@ export function Hero() {
                 Get Directions
               </a>
             </div>
-
-            <a
-              href="#road-closure"
-              className="animate-rise delay-400 mt-8 inline-flex items-center gap-3 rounded-2xl border border-white/15 bg-white/10 px-4 py-3 text-sm backdrop-blur transition-colors hover:bg-white/15"
-            >
-              <TriangleAlert className="h-5 w-5 shrink-0 text-secondary" aria-hidden="true" />
-              <span>
-                <strong className="font-semibold">Road closure on 8th St.</strong>{' '}
-                <span className="text-primary-foreground/75">Use Chicago Dr. to turn down Clover Ave.</span>
-              </span>
-              <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
-            </a>
           </div>
 
           <div className="animate-rise delay-200 relative mx-auto h-[26rem] w-full max-w-md sm:h-[32rem] lg:col-span-5 lg:max-w-none">
