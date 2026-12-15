@@ -54,12 +54,12 @@ export function Stats() {
 
           <article className="reveal card-lift flex flex-col justify-between gap-8 rounded-[2rem] bg-deep p-7 text-primary-foreground md:col-span-2 md:flex-row md:items-end md:p-10 lg:col-span-6">
             <p className="font-heading display-tight text-7xl font-extrabold text-secondary md:text-9xl">
-              23<span className="ml-3 text-3xl md:text-4xl">years</span>
+              24<span className="ml-3 text-3xl md:text-4xl">years</span>
             </p>
             <div className="max-w-xl">
               <h3 className="font-heading text-xl font-bold">Recovery Fest Community Impact</h3>
               <p className="mt-2 text-sm leading-relaxed text-primary-foreground/80 text-pretty md:text-base">
-                For 23 years, Recovery Fest has connected Ottawa County residents with free resources, support, and
+                For 24 years, Recovery Fest has connected Ottawa County residents with free resources, support, and
                 hope&mdash;addressing the critical needs identified in our community health assessments.
               </p>
             </div>
