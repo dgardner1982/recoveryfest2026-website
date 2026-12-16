@@ -14,8 +14,8 @@ export function Hero() {
   return (
     <>
       <section className="relative isolate overflow-hidden bg-deep px-4 pb-32 pt-36 text-primary-foreground md:pb-40 md:pt-44">
-        <SunRays className="left-1/2 top-[73%] -z-10 w-[130vmax] -translate-x-1/2 -translate-y-1/2 opacity-30 lg:left-auto lg:-right-[10%] lg:-top-[70%] lg:w-[95vmax] lg:translate-x-0 lg:translate-y-0" />
-        <div className="pointer-events-none absolute left-1/2 top-[73%] z-20 aspect-square w-[130vmax] -translate-x-1/2 -translate-y-1/2 lg:left-auto lg:-right-[10%] lg:-top-[70%] lg:w-[95vmax] lg:translate-x-0 lg:translate-y-0">
+        <SunRays className="left-1/2 top-[73%] -z-10 w-[130vmax] -translate-x-1/2 -translate-y-1/2 opacity-30 lg:left-[calc(50%+250px)] lg:top-[280px] lg:w-[95vmax]" />
+        <div className="pointer-events-none absolute left-1/2 top-[73%] z-20 aspect-square w-[130vmax] -translate-x-1/2 -translate-y-1/2 lg:left-[calc(50%+250px)] lg:top-[280px] lg:z-0 lg:w-[95vmax]">
           <Image
             src="/images/logo-light.png"
             alt="Recovery Fest logo"
