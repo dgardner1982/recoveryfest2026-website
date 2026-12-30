@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { Facebook, Mail, MapPin, Phone } from 'lucide-react'
+import { Facebook, Mail, Phone } from 'lucide-react'
 import { Logo } from '@/components/logo'
 import { SunRays } from '@/components/sun-rays'
 import { EVENT } from '@/lib/event'
@@ -73,16 +73,6 @@ export function Footer() {
                 <a href={`mailto:${EVENT.email}`} className="break-all hover:text-secondary">
                   {EVENT.email}
                 </a>
-              </li>
-              <li className="flex items-start gap-3">
-                <MapPin className="mt-1 h-4 w-4 shrink-0 text-secondary" aria-hidden="true" />
-                <span>
-                  {EVENT.venue}
-                  <br />
-                  {EVENT.street}
-                  <br />
-                  {EVENT.city}
-                </span>
               </li>
             </ul>
           </div>
