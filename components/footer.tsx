@@ -21,7 +21,7 @@ export function Footer() {
           <div className="md:col-span-5">
             <Logo variant="light" className="h-24" />
             <p className="mt-6 max-w-sm text-lg leading-relaxed text-primary-foreground/75 text-pretty">
-              A free, family-friendly recovery community celebration in Holland, Michigan. Twenty-three years of
+              A free, family-friendly recovery community celebration in Holland, Michigan. Twenty-four years of
               hope, connection, and celebration.
             </p>
             <a
