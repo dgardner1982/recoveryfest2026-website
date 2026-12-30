@@ -19,7 +19,7 @@ export function Header() {
   return (
     <header className="fixed inset-x-0 top-3 z-50 px-3 md:top-5 md:px-6">
       <div className="mx-auto max-w-6xl rounded-[1.75rem] border border-white/15 bg-deep/90 text-primary-foreground shadow-[0_8px_40px_-12px_rgba(40,20,90,0.55)] backdrop-blur-xl">
-        <div className="flex items-center justify-between gap-4 py-2 pl-4 pr-2 md:pl-6">
+        <div className="flex items-center justify-between gap-4 py-2 pl-4 pr-2 text-[rgba(252,251,255,0.06)] md:pl-6">
           <Link href="/" className="flex items-center gap-3" onClick={() => setOpen(false)}>
             <Logo variant="light" className="h-12 md:h-14" priority />
             <span className="sr-only">Recovery Fest home</span>
