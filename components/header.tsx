@@ -21,7 +21,7 @@ export function Header() {
       <div className="mx-auto max-w-6xl rounded-[1.75rem] border border-white/40 bg-background/85 shadow-[0_8px_40px_-12px_rgba(40,20,90,0.35)] backdrop-blur-xl">
         <div className="flex items-center justify-between gap-4 py-2 pl-4 pr-2 md:pl-6">
           <Link href="/" className="flex items-center gap-3" onClick={() => setOpen(false)}>
-            <Logo className="h-10 md:h-11" priority />
+            <Logo className="h-12 md:h-14" priority />
             <span className="sr-only">Recovery Fest home</span>
           </Link>
 
