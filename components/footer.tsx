@@ -64,8 +64,8 @@ export function Footer() {
             <ul className="space-y-4 text-primary-foreground/85">
               <li className="flex items-start gap-3">
                 <Phone className="mt-1 h-4 w-4 shrink-0 text-secondary" aria-hidden="true" />
-                <a href={EVENT.phoneHref} className="hover:text-secondary">
-                  {EVENT.phone}
+                <a href="tel:6163934489" className="hover:text-secondary">
+                  (616) 393-4489
                 </a>
               </li>
               <li className="flex items-start gap-3">

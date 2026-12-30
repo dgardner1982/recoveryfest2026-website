@@ -1,14 +1,7 @@
 import Image from 'next/image'
-import { CalendarDays, Clock, Heart, MapPin, Navigation, TicketCheck } from 'lucide-react'
+import { Heart } from 'lucide-react'
 import { SunRays } from '@/components/sun-rays'
-import { DIRECTIONS_URL, EVENT } from '@/lib/event'
-
-const facts = [
-  { icon: CalendarDays, label: 'Date', value: '' },
-  { icon: Clock, label: 'Time', value: '3:00 – 6:00 PM' },
-  { icon: MapPin, label: 'Place', value: '' },
-  { icon: TicketCheck, label: 'Cost', value: 'Free for everyone' },
-]
+import { EVENT } from '@/lib/event'
 
 export function Hero() {
   return (
@@ -50,15 +43,6 @@ export function Hero() {
               >
                 <Heart className="h-5 w-5 fill-current" aria-hidden="true" />
                 Donate to Recovery Fest
-              </a>
-              <a
-                href={DIRECTIONS_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border-2 border-white/30 px-7 py-[0.875rem] text-base font-bold transition-colors hover:border-white hover:bg-white/10"
-              >
-                <Navigation className="h-5 w-5" aria-hidden="true" />
-                Get Directions
               </a>
             </div>
 
@@ -102,19 +86,7 @@ export function Hero() {
       </section>
 
       <div className="relative z-10 -mt-16 px-4 md:-mt-20">
-        <dl className="mx-auto grid max-w-6xl grid-cols-2 gap-px overflow-hidden rounded-[2rem] bg-border shadow-[0_30px_60px_-30px_rgba(40,20,90,0.5)] md:grid-cols-4">
-          {facts.map((fact) => (
-            <div key={fact.label} className="flex flex-col gap-3 bg-card p-5 md:p-7">
-              <dt className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-muted-foreground">
-                <fact.icon className="h-4 w-4 text-accent" aria-hidden="true" />
-                {fact.label}
-              </dt>
-              <dd className="font-heading text-xl font-bold leading-tight text-foreground text-balance md:text-2xl">
-                {fact.value}
-              </dd>
-            </div>
-          ))}
-        </dl>
+        <dl className="mx-auto grid max-w-6xl grid-cols-2 gap-px overflow-hidden rounded-[2rem] bg-border shadow-[0_30px_60px_-30px_rgba(40,20,90,0.5)] md:grid-cols-4" />
       </div>
     </>
   )
