@@ -63,7 +63,7 @@ export function Hero() {
               />
             </div>
             <div
-              className="animate-float-slow absolute bottom-6 left-0 aspect-[4/3] w-[58%] overflow-hidden rounded-3xl shadow-2xl"
+              className="animate-float-slow absolute bottom-6 left-0 aspect-[4/3] w-[68%] overflow-hidden rounded-3xl shadow-2xl"
               style={{ '--r': '-4deg', rotate: '-4deg', animationDelay: '-3s' } as React.CSSProperties}
             >
               <Image
