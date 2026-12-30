@@ -58,7 +58,7 @@ function CountdownTimer({ targetDate }: { targetDate: number }) {
     return (
       <div className="rounded-3xl border border-primary-foreground/15 bg-primary-foreground/10 px-6 py-5 backdrop-blur">
         <p className="text-xs font-bold uppercase tracking-[0.18em] text-secondary">Entries</p>
-        <p className="font-heading mt-1 text-2xl font-extrabold">Submissions are closed</p>
+        <p className="font-heading mt-1 text-2xl font-extrabold">2026 Submissions are closed</p>
       </div>
     )
   }
@@ -162,10 +162,8 @@ export default function Page() {
               rel="noopener noreferrer"
               className="flex items-start gap-3 rounded-3xl border border-primary-foreground/15 bg-primary-foreground/5 px-6 py-5 transition-colors hover:bg-primary-foreground/10"
             >
-              <MapPin className="mt-1 size-5 shrink-0 text-secondary" aria-hidden="true" />
               <span>
-                <span className="block font-bold">September 9 &middot; 3:00 – 6:00 PM</span>
-                <span className="block text-sm text-primary-foreground/75">The Salvation Army, 104 Clover Street, Holland, MI</span>
+                <span className="block font-bold">In July 2027, details for the 6th annual Recovery Fest Design Contest will be announced.</span>
               </span>
             </a>
           </div>
@@ -240,28 +238,6 @@ export default function Page() {
               </li>
             ))}
           </ul>
-        </div>
-      </section>
-
-      <section className="bg-muted px-4 py-16 md:py-24">
-        <div className="container mx-auto max-w-6xl">
-          <h2 className="font-heading display-tight text-3xl font-extrabold md:text-5xl">Important dates</h2>
-          <ol className="mt-10 grid gap-4 md:grid-cols-3">
-            {[
-              { icon: Clock, label: 'Entries due', date: 'August 21', note: 'by 5:00 PM', tone: 'bg-card' },
-              { icon: Star, label: 'Winner announced', date: 'August 31', note: 'Winner will be contacted directly', tone: 'bg-card' },
-              { icon: Heart, label: 'Recovery Fest', date: 'September 9', note: '3:00 – 6:00 PM', tone: 'bg-secondary' },
-            ].map((step) => (
-              <li key={step.label} className={`rounded-[2rem] p-8 ${step.tone} text-secondary-foreground`}>
-                <span className="flex size-12 items-center justify-center rounded-full bg-deep text-secondary">
-                  <step.icon className="size-5" aria-hidden="true" />
-                </span>
-                <p className="mt-6 text-sm font-bold uppercase tracking-[0.16em] text-muted-foreground">{step.label}</p>
-                <p className="font-heading display-tight mt-1 text-4xl font-extrabold text-foreground">{step.date}</p>
-                <p className="mt-1 text-foreground/70">{step.note}</p>
-              </li>
-            ))}
-          </ol>
         </div>
       </section>
 
