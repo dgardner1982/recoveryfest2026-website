@@ -75,11 +75,11 @@ export function Hero() {
               />
             </div>
             <div
-              className="absolute -bottom-2 right-2 flex h-28 w-28 -rotate-12 flex-col items-center justify-center rounded-full bg-leaf text-center text-secondary-foreground shadow-xl sm:h-32 sm:w-32"
+              className="absolute -bottom-2 right-2 flex h-[165px] w-[165px] -rotate-12 flex-col items-center justify-center rounded-full bg-leaf text-center text-secondary-foreground shadow-xl"
               aria-hidden="true"
             >
               <span className="font-heading text-3xl font-extrabold leading-none sm:text-4xl">FREE</span>
-              <span className="mt-1 text-[0.65rem] font-bold uppercase tracking-widest">all ages</span>
+              <span className="mt-1 text-sm font-bold uppercase tracking-widest">all ages welcome</span>
             </div>
           </div>
         </div>
