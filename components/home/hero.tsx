@@ -50,7 +50,7 @@ export function Hero() {
 
           <div className="animate-rise delay-200 relative mx-auto h-[26rem] w-full max-w-md sm:h-[32rem] lg:col-span-5 lg:translate-x-64 lg:max-w-none">
             <div
-              className="animate-float-slow absolute right-0 top-0 aspect-[4/5] w-[74%] overflow-hidden rounded-[2rem] shadow-2xl ring-1 ring-white/20"
+              className="animate-float-slow absolute right-0 top-0 aspect-[4/5] w-[74%] overflow-hidden rounded-[2rem] shadow-2xl"
               style={{ '--r': '3deg', rotate: '3deg' } as React.CSSProperties}
             >
               <Image
@@ -59,11 +59,11 @@ export function Hero() {
                 fill
                 priority
                 sizes="(min-width: 1024px) 28vw, 70vw"
-                className="object-cover"
+                className="rounded-[2rem] border-4 border-secondary object-cover"
               />
             </div>
             <div
-              className="animate-float-slow absolute bottom-6 left-0 aspect-[4/3] w-[58%] overflow-hidden rounded-3xl border-4 border-deep shadow-2xl"
+              className="animate-float-slow absolute bottom-6 left-0 aspect-[4/3] w-[58%] overflow-hidden rounded-3xl shadow-2xl"
               style={{ '--r': '-4deg', rotate: '-4deg', animationDelay: '-3s' } as React.CSSProperties}
             >
               <Image
@@ -71,7 +71,7 @@ export function Hero() {
                 alt="Two women holding up a Recovery Fest t-shirt"
                 fill
                 sizes="(min-width: 1024px) 20vw, 50vw"
-                className="object-cover"
+                className="rounded-3xl border-4 border-secondary object-cover"
               />
             </div>
             <div
